@@ -1,0 +1,6 @@
+# hot esp-dsp kernels in IRAM (PSRAM window reads thrash the shared flash/PSRAM cache)
+[mapping:sr_dsp_iram]
+archive: libesp-dsp.a
+entries:
+    dsps_fft2r_fc32_aes3_ (noflash)
+    dsps_dotprod_s16_ae32 (noflash)

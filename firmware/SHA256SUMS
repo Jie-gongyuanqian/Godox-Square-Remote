@@ -1,0 +1,3 @@
+291c8f7a45b0fe15b6a7f497079b49cd6b3103ebd38f61e745dff826154a44ff  bootloader.bin
+fd8026bff850ca0dee41c41305160317fffe604dda30a9bd5a701ac82d96fa17  partition-table.bin
+66ab1bcb29625dc670211a0fd0548fb93583fbae0af611006d3dc6d9e74a20f3  sr_txinit_probe.bin
