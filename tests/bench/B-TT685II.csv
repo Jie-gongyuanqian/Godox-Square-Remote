@@ -1,0 +1,12 @@
+raw_hex,raw_decimal,lamp_readout,source
+46,70,1/128,display
+47,71,1/256+0.9,display
+48,72,1/256+0.8,display
+49,73,1/256+0.7,display
+4A,74,1/256+0.6,display
+4B,75,1/256+0.5,display
+4C,76,1/256+0.4,display
+4D,77,1/256+0.3,display
+4E,78,1/256+0.2,display
+4F,79,1/256+0.1,display
+50,80,1/256,display

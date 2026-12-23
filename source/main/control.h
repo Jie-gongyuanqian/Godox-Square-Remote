@@ -30,9 +30,14 @@ typedef struct {
 _Static_assert(offsetof(Profile,step)==31 && offsetof(Profile,slot_active)==45 &&
                sizeof(Profile)==50,"pad24 layout");
 static const Profile factory={
- .ch=1,.id=0,.n=2,.idle=30,.live={3,{60,60,60,60}},
+#if HEADLESS_USB_ONLY
+ .ch=10,.id=7,.n=2,.x=1,.idle=0,.basic=0,
+#else
+ .ch=1,.id=0,.n=2,.idle=30,.basic=3,
+#endif
+ .live={3,{60,60,60,60}},
  .slot={{1,{50,60,60,60}}, {3,{50,60,60,60}}, {7,{50,60,60,60}}, {15,{60,60,60,60}}},
- .step=3,.active=3,.basic=3,.brightness=1,.usb=1,.slot_active={1,3,7,15}
+ .step=3,.active=3,.brightness=1,.usb=1,.slot_active={1,3,7,15}
 };
 static inline unsigned group_count(unsigned v){return __builtin_popcount(v);}
 static inline void upgrade(Profile *c,int version){

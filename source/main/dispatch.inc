@@ -59,6 +59,10 @@ static const char *dispatch(const char *cmd){
  if(!strncmp(cmd,"config put ",11)||!strncmp(cmd,"config replace ",15)){
    bool replace=cmd[7]=='r';
    if(!parse_cfg(cmd+(replace?15:11),&c))return "INVALID_CONFIG";
+#if HEADLESS_USB_ONLY
+   // A screenless device has no local control to re-enable its only transport.
+   if(!c.usb)return "USB_REQUIRED";
+#endif
    if(st.cfg.hss&&(!c.hss||memcmp(c.pre_hss_power,st.cfg.pre_hss_power,NGR)||
        c.ch!=st.cfg.ch||c.id!=st.cfg.id||c.x!=st.cfg.x||c.active!=st.cfg.active||c.basic!=st.cfg.basic))return "HSS_PROFILE";
    unsigned removed=visible(&st.cfg)&~visible(&c);

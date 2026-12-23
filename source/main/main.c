@@ -30,7 +30,9 @@
 #include "tx_cmd.h"
 #include "v24.h"
 #include "perf.h"
+#if !HEADLESS_USB_ONLY
 #include "panel.h"
+#endif
 #include "remote.h"
 #if SR_STEP6O
 #include "tx_rf_s3.h"
@@ -143,7 +145,9 @@
 #endif
 #define WINDOW_US 1023.75
 
+#if !HEADLESS_USB_ONLY
 static m8f_coef_t coef; static m8f_work_t *fw; static int8_t *iq;
+#endif
 static uint32_t win_seq, frames_total; static w32d_counters_t wctr;
 static int64_t win_call_us;
 static uint64_t gate_time;
@@ -202,7 +206,11 @@ static void worker_task(void *arg)
 typedef struct { uint32_t seq; int64_t call; float ratio; uint8_t idx; } qitem_t;
 #if SR_STEP6G
 #undef SR_QDEPTH
+#if HEADLESS_USB_ONLY
+#define SR_QDEPTH 1
+#else
 #define SR_QDEPTH SR_PSRAM_QDEPTH
+#endif
 #endif
 static uint32_t *qbuf[SR_QDEPTH]; static unsigned qn; static QueueHandle_t q_free, q_full;
 static void q_worker(void *arg)
@@ -256,9 +264,14 @@ void app_main(void)
     ESP_ERROR_CHECK(sr_rx_wifi_init());
     printf("@MODE {\"rx\":\"wifi\",\"wifi_driver\":true}\n");
 #endif
+#if HEADLESS_USB_ONLY
+    // The step6F decoder owns its workspace. No legacy m8f diagnostic buffers.
+    ESP_ERROR_CHECK(w32d_init(IQ_WORDS) ? ESP_ERR_NO_MEM : ESP_OK);
+#else
     fw = heap_caps_malloc(sizeof(*fw), MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
     iq = heap_caps_malloc(2 * (IQ_WORDS / 4 + 4), MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
     if (!fw || !iq || m8f_init(&coef, 16000000, -500) || w32d_init(IQ_WORDS)) { printf("@ERR {\"init\":\"dsp\"}\n"); for (;;) vTaskDelay(1000); }
+#endif
     sr_rx_prepare(LO_MHZ);
     { sr_stats_t st; int rr = sr_rx_capture(16380, &st); printf("@RAW {\"rc\":%d,\"nonzero\":%u,\"rms_i\":%.2f,\"rms_q\":%.2f,\"mean_i\":%.2f,\"mean_q\":%.2f}\n", rr, st.nonzero, st.rms_i, st.rms_q, st.mean_i, st.mean_q); }
     printf("@START {\"lo_mhz\":%u,\"rate\":16000000,\"samples\":%u,\"threshold\":%u,\"w32_threshold\":%.1f,\"idle_every\":%u,\"heap\":%u,\"tx\":false}\n",
@@ -270,6 +283,11 @@ void app_main(void)
     if (!dbuf || xTaskCreatePinnedToCore(worker_task, "w32proc", 16384, NULL, 5, &worker, 1) != pdPASS) { printf("@ERR {\"init\":\"dbuf\"}\n"); for (;;) vTaskDelay(1000); }
 #endif
 #if SR_STEP6E
+#if HEADLESS_USB_ONLY
+    // The hardware IQ window belongs to the decoder until it returns the token.
+    qn = 1;
+    qbuf[0] = (uint32_t *)sr_rx_buffer();
+#else
     for (qn = 0; qn < SR_QDEPTH; qn++) {
 #if SR_STEP6G
 #if SR_STEP6I
@@ -281,6 +299,7 @@ void app_main(void)
         if (!(qbuf[qn] = heap_caps_malloc(IQ_WORDS * 4, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT))) break;
 #endif
     }
+#endif
     q_free = xQueueCreate(SR_QDEPTH, 1); q_full = xQueueCreate(SR_QDEPTH, sizeof(qitem_t));
     for (uint8_t k = 0; k < qn; k++) xQueueSend(q_free, &k, 0);
     if (!qn || !q_free || !q_full || xTaskCreatePinnedToCore(q_worker, "w32proc", 16384, NULL, 5, NULL, 1) != pdPASS) { printf("@ERR {\"init\":\"queue\"}\n"); for (;;) vTaskDelay(1000); }
@@ -304,7 +323,10 @@ void app_main(void)
     uint64_t cap_sum = 0, cpy_sum = 0, rst_sum = 0, rx_sum = 0, loop_sum = 0; uint32_t cap_n = 0, cpy_n = 0, rst_n = 0;
     unsigned cap_mx = 0, cpy_mx = 0, rst_mx = 0, loop_mx = 0, q_hw = 0, q_hw_all = 0;
 #endif
-    v24_start();panel_start();
+    v24_start();
+#if !HEADLESS_USB_ONLY
+    panel_start();
+#endif
     tx_cmd_start();
     int64_t t_start = esp_timer_get_time(), t_stat = t_start;
     for (;;) {
@@ -357,8 +379,14 @@ void app_main(void)
                      if (esp_async_memcpy(mcp, qbuf[idx], stage, QB_BYTES, dma_cb, NULL) != ESP_OK) {
                          dma_err++; memcpy(qbuf[idx], stage, IQ_WORDS * 4); xQueueSend(q_full, &dma_item, 0); xSemaphoreGive(dma_done); }
 #else
+#if !HEADLESS_USB_ONLY
                      memcpy(qbuf[idx], sr_rx_buffer(), IQ_WORDS * 4);
+#endif
                      qitem_t it = { win_seq, a, ratio, idx }; xQueueSend(q_full, &it, 0);
+#if HEADLESS_USB_ONLY
+                     // Neither a new capture nor TX playback may overwrite an in-flight RX window.
+                     xQueuePeek(q_free, &idx, portMAX_DELAY);
+#endif
 #endif
 #if SR_STEP6G
                      { unsigned m = esp_timer_get_time() - m0; cpy_sum += m; cpy_n++; if (m > cpy_mx) cpy_mx = m;

@@ -5,7 +5,9 @@
 #include "tx_cmd.h"
 #include "survey.h"
 #include "solo.h"
+#if !HEADLESS_USB_ONLY
 #include "panel.h"
+#endif
 #include "multi_frames.h"
 #include "tx_frame.h"
 #include "uart_mirror.h"
@@ -33,7 +35,15 @@
 #include "driver/usb_serial_jtag.h"
 #include "driver/usb_serial_jtag_vfs.h"
 #include "esp_rom_crc.h"
+#if HEADLESS_USB_ONLY
+#if CONFIG_SPIRAM || !CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG || !CONFIG_ESPTOOLPY_FLASHSIZE_4MB || !CONFIG_IDF_TARGET_ESP32S3
+#error "The USB stick needs ESP32-S3, 4 MB flash, USB Serial/JTAG CDC and no PSRAM"
+#endif
+// Reserve at link time so a fragmented heap cannot break the first command.
+static uint32_t wave[TX_MAX_SAMPLES] __attribute__((aligned(16)));
+#else
 static uint32_t *wave;   /* PSRAM, allocated on first armed fire (internal RAM is needed by the RX path) */
+#endif
 static volatile int pend, done, wave_n, wave_phy, wave_backoff, fire_rc;
 static sr_tx_report_t rep;
 static int n_fired;
@@ -74,8 +84,10 @@ static void usb_line(long seq,const char *line,int n,size_t cap){
 static const char *fire_one(long seq, int ch, int id, tx_frame_t f, int idx) {
     tx_rf_t r; char fhex[40];
     if (tx_rf(ch, 0, &r) || tx_hex(id, f, fhex, sizeof fhex) < 0) return "BAD_FRAME";
+#if !HEADLESS_USB_ONLY
     if (!wave) wave = heap_caps_malloc(TX_MAX_SAMPLES * 4, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
     if (!wave) return "NO_MEM";
+#endif
     int n = tx_wave(id, f, r.offset_hz, wave, TX_MAX_SAMPLES);
     if (n <= 0) return "WAVE";
     wave_n = n; wave_phy = r.phy; wave_backoff = 60; done = 0;   /* tx_defaults backoff */
@@ -187,7 +199,12 @@ void v24_start(void){
    size_t n=sizeof(Profile);Profile c={0};uint8_t lock=0;
    esp_err_t rc=nvs_get_blob(store,"cfg",&c,&n);
    if(rc==ESP_OK&&n==sizeof c&&valid_profile(&c))st.cfg=c;
-   else if(rc==ESP_ERR_NVS_NOT_FOUND)migrate_nvs();
+   else if(rc==ESP_ERR_NVS_NOT_FOUND){
+      migrate_nvs();
+#if HEADLESS_USB_ONLY
+      if(!st.locked){dirty=true;if(persist(st.cfg))st.locked=true;}
+#endif
+   }
    else st.locked=true;
    if(nvs_get_u8(store,"lock",&lock)==ESP_OK&&lock)st.locked=true;
  }else st.locked=true;

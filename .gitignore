@@ -4,3 +4,16 @@
 **/__pycache__/
 logs/
 .env*
+/firmware/
+/dist/
+/source/sdkconfig.old
+.venv/
+*.log
+*.bin
+*.zip
+*.app/
+*.pyc
+*.elf
+*.map
+*.local.json
+**/backups/

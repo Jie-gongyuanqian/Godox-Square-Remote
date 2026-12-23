@@ -1,0 +1,11 @@
+fraction,wire_hex,decimal,source
+1/128,46,70,display
+1/256+0.7,49,73,display
+1/256+0.3,4D,77,display
+1/256,50,80,display
+1/512+0.7,53,83,display
+1/512+0.3,57,87,display
+1/512,5A,90,display
+1/1024+0.7,5D,93,display
+1/1024+0.3,61,97,display
+1/1024,64,100,display
