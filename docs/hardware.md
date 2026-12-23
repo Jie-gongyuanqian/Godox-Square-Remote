@@ -31,9 +31,9 @@ USB 标识 `303A:1001` 在两种设备上都可能出现。仅凭此标识、端
 
 ## 下载镜像
 
-> **先看附件格式。** [v24.1](https://github.com/he1228151152-glitch/Godox-Square-Remote/releases/tag/v24.1) 中的 `Square-V24.1-2.16.zip` 仅供微雪 2.16 英寸方屏使用。解压后请按包内 README 的分段镜像说明操作。以下单文件镜像表不适用于该 ZIP。SuperMini 可按[无屏版构建说明](../headless/README.md)从源码构建。
+> **先看附件格式。** [v24.1](https://github.com/Jie-gongyuanqian/Godox-Square-Remote/releases/tag/v24.1) 中的 `Square-V24.1-2.16.zip` 仅供微雪 2.16 英寸方屏使用。解压后请按包内 README 的分段镜像说明操作。以下单文件镜像表不适用于该 ZIP。SuperMini 可按[无屏版构建说明](../headless/README.md)从源码构建。
 
-仅适用于含下列文件的[版本包](https://github.com/he1228151152-glitch/Godox-Square-Remote/releases)。先核对 SHA256SUMS。已有程序或重要设置请先备份到仓库以外的位置。单独导出 JSON 只能恢复控光配置。
+仅适用于含下列文件的[版本包](https://github.com/Jie-gongyuanqian/Godox-Square-Remote/releases)。先核对 SHA256SUMS。已有程序或重要设置请先备份到仓库以外的位置。单独导出 JSON 只能恢复控光配置。
 
 | 文件后缀 | 写入起点 | 什么时候选 |
 |---|---|---|

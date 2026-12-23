@@ -2,7 +2,7 @@
 
 用一块 ESP32-S3 调节神牛离机闪光灯。外拍时在方屏上选组，棚拍时把方屏或 SuperMini 接到 Mac，在照片旁边直接调光。脚本和 AI Agent 也能使用同一套 V24 指令。
 
-[实测设备与布光](#实测设备与布光) · [选板与安装](docs/hardware.md) · [方屏操作](docs/touch.md) · [Square Light](docs/macos.md) · [命令行与 Windows](docs/cli.md) · [Agent 指南](AGENTS.md) · [版本与下载](https://github.com/he1228151152-glitch/Godox-Square-Remote/releases)
+[实测设备与布光](#实测设备与布光) · [选板与安装](docs/hardware.md) · [方屏操作](docs/touch.md) · [Square Light](docs/macos.md) · [命令行与 Windows](docs/cli.md) · [Agent 指南](AGENTS.md) · [版本与下载](https://github.com/Jie-gongyuanqian/Godox-Square-Remote/releases)
 
 ![方屏、USB 发射棒、Mac 与两盏离机闪光灯的概念效果图](preview/hero.png)
 
@@ -84,7 +84,7 @@
 - SuperMini 加 Mac 面板已在 RX A/B 两灯上验证 SYNC 和分别调功，最终均为 M 1/64。C、D 在前版通过同一盏接收灯换组验证，尚未完成四盏实体灯同时拍摄。
 - [Python 工具](docs/cli.md)提供状态查询、调功、独亮和试闪命令，可供 Agent 调用。按脚本分步教学属于应用示例，未验证自动分析照片后调光的闭环。
 - 板端回执不代表灯具收到指令。射频实现具有实验性质。Windows 的 COM 串口选择已做模拟测试，实机连接待验证。没有 Windows 版 Square Light。
-- 使用 [构建与验证指南](docs/build.md) 复现编译和离线测试。公开的 [v24.1 附件](https://github.com/he1228151152-glitch/Godox-Square-Remote/releases/tag/v24.1)仅适配微雪 2.16 英寸方屏。SuperMini 与 Square Light 的源码在主分支，构建步骤见上述指南。
+- 使用 [构建与验证指南](docs/build.md) 复现编译和离线测试。公开的 [v24.1 附件](https://github.com/Jie-gongyuanqian/Godox-Square-Remote/releases/tag/v24.1)仅适配微雪 2.16 英寸方屏。SuperMini 与 Square Light 的源码在主分支，构建步骤见上述指南。
 
 ## 来源与许可
 
