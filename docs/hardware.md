@@ -1,5 +1,24 @@
 # 接线、识别与刷机
 
+## 硬件选型与买板避坑
+
+本项目直接复用 **ESP32-S3** 芯片自带的 2.4GHz 射频发射神牛无线信号，**不需要额外购买任何外置射频模块**，以下两套推荐方案均**无需焊接**。
+
+| 方案 | 推荐硬件 | 核心配置 | 适用场景与复刻建议 |
+|---|---|---|---|
+| **桌面 USB 版（最推荐入门）** | **ESP32-S3 SuperMini N4R2** | 4MB Flash（固件关闭 PSRAM） | 适合室内棚拍，USB 插 Mac 配合 `Square Light` 悬浮窗或 AI Agent 控灯。十几块钱，直接刷 `headless` 固件即用。 |
+| **独立方屏版（外拍主力）** | **微雪 ESP32-S3-Touch-AMOLED-2.16** | 16MB Flash / 8MB PSRAM、480×480 触屏、三实体键、带电池接口 | 适合带出门脱机盲操、切预设和 `SOLO` 独亮，回屋插上 USB 也能当桌面发射棒。认准同款一体板，直接刷 `source` 固件。 |
+| **裸板 + 第三方外接屏** | 普通 ESP32-S3 + 散装屏幕 | 驱动 IC / 引脚 / 分辨率各不相同 | **不推荐新手购买。** 无法直接刷入本仓库的触屏固件，必须自行修改屏幕驱动、触摸引脚和 UI 布局代码。 |
+
+### 买板与接线 3 个避坑点
+
+1. **认准 ESP32-S3，别买成 ESP32-C3**
+   SuperMini 裸板市面上同时有 C3 和 S3 两个版本，外观几乎一模一样。本项目射频驱动基于 **ESP32-S3** 验证，ESP32-C3 暂未确认兼容，下单前务必核对主控型号。
+2. **SuperMini 遇 C-to-C 线不通电属常见现象**
+   部分低价 SuperMini 裸板省掉了 USB-C 口的 5.1kΩ 识别电阻，用双头 C-to-C 线直连 MacBook 可能完全没反应。遇到这种情况，换一根 **USB-A 转 USB-C 数据线**（通过扩展坞或转接头连接）即可解决。
+3. **电脑旁建议配短 USB 延长线**
+   Mac 金属机身和高速 USB 扩展坞在 2.4GHz 频段有一定底噪。SuperMini 陶瓷天线体积小，建议配一根 30–50cm 的短 USB 延长线把板子引到桌边，无线信号会稳得多。
+
 [主页](../README.md) · [构建源码](build.md) · [方屏操作图](guide.md) · [Windows 与命令行](cli.md)
 
 ## 怎么连接
@@ -22,10 +41,10 @@ python -m serial.tools.list_ports -v
 python -m esptool --port "$PORT" --connect-attempts 1 flash-id
 ```
 
-| 目标 | 实物、芯片与 Flash 均需匹配 | 下载文件前缀 |
-|---|---|---|
-| 触屏 | 微雪 ESP32-S3-Touch-AMOLED-2.16，16 MB Flash，8 MB 八线 PSRAM | `Touch-16MB` |
-| 无屏 | ESP32-S3 SuperMini N4R2，4 MB Flash，硬件带 2 MB PSRAM，固件关闭它 | `SuperMini-4MB` |
+请对照上方选型表，同时核实实物、芯片和 Flash 容量。下载单文件镜像时还要核对文件名前缀。
+
+- **方屏**用 `Touch-16MB`，板载 8 MB 八线 PSRAM。
+- **SuperMini** 用 `SuperMini-4MB`，板载 2 MB PSRAM，固件不启用。
 
 USB 标识 `303A:1001` 在两种设备上都可能出现。仅凭此标识、端口名、Flash 容量或芯片型号不足以认定板型。ESP32-C3、圆屏和其他屏幕版本请勿使用这些镜像。检测结果不符时停止写入。
 
