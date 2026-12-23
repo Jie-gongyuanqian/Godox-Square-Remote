@@ -16,7 +16,7 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe tools\remote.py state
 ```
 
-先关闭串口监视器等占用 COM 口的软件。若设备不止一块，工具会停止。若只有源码没有硬件，先做前三步。要提交修改时建议另行克隆 GitHub 私库，ZIP 不包含 Git 历史。
+先关闭串口监视器等占用 COM 口的软件。若设备不止一块，工具会停止。若只有源码没有硬件，先做前三步。从 GitHub 下载的 ZIP 不包含 Git 历史。要跟踪更新或提交修改，请克隆[项目仓库](https://github.com/he1228151152-glitch/Godox-Square-Remote)。
 
 ## macOS
 
