@@ -1,0 +1,16 @@
+/build*/
+/sdkconfig
+/sdkconfig.old
+/private/
+**/device_key.h
+**/secret
+*.pem
+*.key
+*.bin
+*.elf
+*.log
+*.map
+*.pyc
+__pycache__/
+.venv/
+.DS_Store

@@ -4,7 +4,8 @@
 **/__pycache__/
 logs/
 .env*
-/firmware/
+/firmware/*
+!/firmware/supermini-ble-v1/
 /dist/
 /source/sdkconfig.old
 .venv/
@@ -17,3 +18,18 @@ logs/
 *.map
 *.local.json
 **/backups/
+
+# Local Xcode builds, provisioning and credentials
+**/xcuserdata/
+**/DerivedData/
+*.xcuserstate
+*.xcresult/
+*.xcarchive/
+*.ipa
+*.mobileprovision
+*.provisionprofile
+*.p12
+*.p8
+*.key
+*.pem
+**/board-key

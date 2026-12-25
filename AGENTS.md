@@ -1,15 +1,17 @@
 # Godox Square Remote · Agent 操作说明
 
-从 [README](README.md) 判断目标。控制器负责 M 档调光，机顶引闪器负责曝光同步。用户要求查资料、构建、上传或只读检查时，不附带烧录、试闪或拍照。沿用用户已给出的操作范围，勿自动重试可能已发射的命令。
+先按 [三路线安装指南](docs/AGENT_INSTALL.md) 分流。板型和目标未说明时，先问用户手头是哪块板、想走路线 1、2 还是 3。路线 1 只使用 `firmware/supermini-ble-v1/` 和 `mobile/`，按 [SquareV1](docs/ble-protocol.md) 操作。路线 2、3 不构建移动端，不配置 Apple 账号或 Team。下文串口、V24 及刷写命令只适用于路线 2、3。
 
-## 只读识别
+控制器负责 M 档调光，机顶引闪器负责曝光同步。用户要求查资料、构建、上传或只读检查时，不附带烧录、试闪或拍照。沿用用户已给出的操作范围，勿自动重试可能已发射的命令。
+
+## USB 只读识别
 
 1. 先运行 `python -m serial.tools.list_ports -v`，macOS 关注 `/dev/cu.usbmodem*`，Windows 关注 COM 口。用插拔差异和设备序列号区分同型号串口。不要用列表首项猜测目标，不把真实 MAC、个人路径或令牌提交到仓库。
 2. 已有 V24 系统先运行 `python tools/remote.py state`。Square Light 启动时通过本地 HTTP 查询。程序拒绝、超时或返回 409 时先核对 USB，勿绕开面板另开串口。检查 `cfg.v`、`cfg.ch`、`cfg.id`、`cfg.active`、`output`、`locked` 和 `solo`。`frames=0` 是只读查询的预期结果。设备离线不等于固件损坏。
 3. 需要确认芯片且用户允许复位时，退出面板并关闭串口监视器。用 esptool 5 执行 `python -m esptool --port "$PORT" --connect-attempts 1 flash-id`，必要时单独读取 `chip-id`。这些命令不写 Flash，但会重启设备。以实际串口替换变量。识别不清时让用户只接目标板或提供板型。
 4. `303A:1001` 是两款板共用的 USB 标识。微雪 2.16 英寸方屏应为 S3、16 MB Flash、8 MB PSRAM。SuperMini N4R2 应为 S3、4 MB Flash、2 MB PSRAM，固件不启用 PSRAM。芯片报告不能证明屏幕型号。目标为 C3、圆屏或识别冲突时停止。
 
-## 构建与烧录
+## 方屏和 USB 版构建与烧录
 
 - 两个项目共享 `source/main`，仅 `headless/main` 定义 `HEADLESS_USB_ONLY`。不得用方屏 BSP 或 16 MB 分区构建无屏版。维护 `pad24` 的 50 字节布局、旧配置迁移、射频队列和 V24 CRC 回执。改共享逻辑后按[构建指南](docs/build.md)检查两个目标。
 - 烧录前核对用户授权、板型、实际 Flash、MAC 和目标端口。再次确认无串口占用。备份原 Flash 至仓库及同步目录之外，避免覆盖历史备份。只刷新用户指定的 ESP32，不更新相机、灯或引闪器。

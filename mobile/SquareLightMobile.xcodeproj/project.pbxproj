@@ -1,0 +1,784 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		030947A213B1BF10B5D85970 /* SquareLightWatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D95727E38A3F99E49A465B1 /* SquareLightWatch.swift */; };
+		0AB53C69D75D0B981EA62720 /* PowerGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0502B52AAFFE37B4CBDC9755 /* PowerGesture.swift */; };
+		0AC0AA171B0BD396962314E7 /* ControlPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D919ABEDC52DCD7F73ED29B /* ControlPage.swift */; };
+		1C3CD6B476E79C83941F9193 /* PowerTrack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 868642E6838A5AE5221D702E /* PowerTrack.swift */; };
+		213029731B63CC29E6901ADC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 954E8ACFD2F075B000EC638D /* Assets.xcassets */; };
+		2150AED431D2896A4280D5CB /* PairStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 437FCFCC453FC4B9DDFC2D84 /* PairStore.swift */; };
+		2E092662F63C744B57DA4056 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6748202880303C2FF7DEEC0A /* Assets.xcassets */; };
+		46854ED24E44C7208A0E6C89 /* SquareLightMobile.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9A35CA551566085004BA9BB /* SquareLightMobile.swift */; };
+		4CA46AB8EB44CDEA96F1D8B0 /* PowerAndPresets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FB1FFEAE2466224FCB25714 /* PowerAndPresets.swift */; };
+		5BDF2EC7CC0796B2CC216B5A /* ProtocolTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73FF2EE62092C190D3F3937A /* ProtocolTests.swift */; };
+		6F66E81DC8933D31D8B78D53 /* PowerGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0502B52AAFFE37B4CBDC9755 /* PowerGesture.swift */; };
+		7C517423FE441CD70AADB48D /* PairStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 437FCFCC453FC4B9DDFC2D84 /* PairStore.swift */; };
+		7DE7ED8B69A49B9EC950BC68 /* SquareWire.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ABD809E8856E56D67B67B0B /* SquareWire.swift */; };
+		80C4BC1F287828A27251147A /* SquareCentral.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5205A7EA444BAF391392E99 /* SquareCentral.swift */; };
+		8E0E486F2FFF55D1A247F259 /* Pages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 560670252DC8201CA97F9EFD /* Pages.swift */; };
+		CCA69C3CAC4852193EEC247E /* SquareWire.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ABD809E8856E56D67B67B0B /* SquareWire.swift */; };
+		CD30372DD84A2C6BFBC347BF /* PowerTrack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 868642E6838A5AE5221D702E /* PowerTrack.swift */; };
+		D35D3069FA54B4097F3A57A0 /* SettingsPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A81608AEFB23EE677F1B5B9B /* SettingsPage.swift */; };
+		DE6440AC5CC754E709DBE6CC /* PanelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06BC71600C74ED424112FF00 /* PanelTests.swift */; };
+		E52AAE4346A0A0641A7FC36C /* SquareCentral.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5205A7EA444BAF391392E99 /* SquareCentral.swift */; };
+		F942D23D1D646921FC2C2105 /* SquareLightWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 43455B8B8DB59321E5038301 /* SquareLightWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		19FBFB2A263F5BFF45C8BC89 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 27A988B21FAD1F52C5382351 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 92F710E689AEAFC1D6E3EA2D;
+			remoteInfo = SquareLightWatch;
+		};
+		30487225EB19D603F70FCA6F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 27A988B21FAD1F52C5382351 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 92F710E689AEAFC1D6E3EA2D;
+			remoteInfo = SquareLightWatch;
+		};
+		8B40FA98B7F9B597ACFDAF19 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 27A988B21FAD1F52C5382351 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 32C87A949F14CB5787084ED5;
+			remoteInfo = SquareLightMobile;
+		};
+		C861D396A02EBB79D3E40FAD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 27A988B21FAD1F52C5382351 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 32C87A949F14CB5787084ED5;
+			remoteInfo = SquareLightMobile;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C96B3E2C0E9DB181931EF504 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				F942D23D1D646921FC2C2105 /* SquareLightWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0502B52AAFFE37B4CBDC9755 /* PowerGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerGesture.swift; sourceTree = "<group>"; };
+		06BC71600C74ED424112FF00 /* PanelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelTests.swift; sourceTree = "<group>"; };
+		0AD84B37477B61A9477646A1 /* ProtocolTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ProtocolTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		1D919ABEDC52DCD7F73ED29B /* ControlPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlPage.swift; sourceTree = "<group>"; };
+		23D22DE57DCC22AC02840CAA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		2D95727E38A3F99E49A465B1 /* SquareLightWatch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SquareLightWatch.swift; sourceTree = "<group>"; };
+		2EDD6BE048B8AF4B2EC79FEB /* PhoneTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PhoneTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		43455B8B8DB59321E5038301 /* SquareLightWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SquareLightWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		437FCFCC453FC4B9DDFC2D84 /* PairStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairStore.swift; sourceTree = "<group>"; };
+		4FB1FFEAE2466224FCB25714 /* PowerAndPresets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerAndPresets.swift; sourceTree = "<group>"; };
+		560670252DC8201CA97F9EFD /* Pages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pages.swift; sourceTree = "<group>"; };
+		6748202880303C2FF7DEEC0A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		6FF8206BB553E11DE0B03345 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		73FF2EE62092C190D3F3937A /* ProtocolTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtocolTests.swift; sourceTree = "<group>"; };
+		7616DAFA5D3CB629A7111446 /* WristTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WristTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		868642E6838A5AE5221D702E /* PowerTrack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerTrack.swift; sourceTree = "<group>"; };
+		954E8ACFD2F075B000EC638D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9AB9F34266325C03FC051B77 /* SquareLightMobile.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SquareLightMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9ABD809E8856E56D67B67B0B /* SquareWire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SquareWire.swift; sourceTree = "<group>"; };
+		A81608AEFB23EE677F1B5B9B /* SettingsPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsPage.swift; sourceTree = "<group>"; };
+		D5205A7EA444BAF391392E99 /* SquareCentral.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SquareCentral.swift; sourceTree = "<group>"; };
+		E9A35CA551566085004BA9BB /* SquareLightMobile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SquareLightMobile.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		24EAF4069290B31102DB80FA /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				954E8ACFD2F075B000EC638D /* Assets.xcassets */,
+				23D22DE57DCC22AC02840CAA /* Info.plist */,
+				2D95727E38A3F99E49A465B1 /* SquareLightWatch.swift */,
+			);
+			path = Watch;
+			sourceTree = "<group>";
+		};
+		2DED9D09D5CC5BD134242EF7 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				6748202880303C2FF7DEEC0A /* Assets.xcassets */,
+				1D919ABEDC52DCD7F73ED29B /* ControlPage.swift */,
+				6FF8206BB553E11DE0B03345 /* Info.plist */,
+				4FB1FFEAE2466224FCB25714 /* PowerAndPresets.swift */,
+				A81608AEFB23EE677F1B5B9B /* SettingsPage.swift */,
+				E9A35CA551566085004BA9BB /* SquareLightMobile.swift */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+		8A1A85FE288307428E84BCBB = {
+			isa = PBXGroup;
+			children = (
+				2DED9D09D5CC5BD134242EF7 /* iOS */,
+				94B7C5BBEB92D48C43ADCF4B /* PhoneTests */,
+				B0546F3228DF805734A1B739 /* Shared */,
+				E9FDEC2D3F8C4D7A770E6AB1 /* Tests */,
+				24EAF4069290B31102DB80FA /* Watch */,
+				B62B886A9A2BDAD10E2AC2A1 /* WatchTests */,
+				D8F81E8AF2F449E883E70D50 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		94B7C5BBEB92D48C43ADCF4B /* PhoneTests */ = {
+			isa = PBXGroup;
+			children = (
+				06BC71600C74ED424112FF00 /* PanelTests.swift */,
+			);
+			path = PhoneTests;
+			sourceTree = "<group>";
+		};
+		B0546F3228DF805734A1B739 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				437FCFCC453FC4B9DDFC2D84 /* PairStore.swift */,
+				0502B52AAFFE37B4CBDC9755 /* PowerGesture.swift */,
+				868642E6838A5AE5221D702E /* PowerTrack.swift */,
+				D5205A7EA444BAF391392E99 /* SquareCentral.swift */,
+				9ABD809E8856E56D67B67B0B /* SquareWire.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		B62B886A9A2BDAD10E2AC2A1 /* WatchTests */ = {
+			isa = PBXGroup;
+			children = (
+				560670252DC8201CA97F9EFD /* Pages.swift */,
+			);
+			path = WatchTests;
+			sourceTree = "<group>";
+		};
+		D8F81E8AF2F449E883E70D50 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2EDD6BE048B8AF4B2EC79FEB /* PhoneTests.xctest */,
+				0AD84B37477B61A9477646A1 /* ProtocolTests.xctest */,
+				9AB9F34266325C03FC051B77 /* SquareLightMobile.app */,
+				43455B8B8DB59321E5038301 /* SquareLightWatch.app */,
+				7616DAFA5D3CB629A7111446 /* WristTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E9FDEC2D3F8C4D7A770E6AB1 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				73FF2EE62092C190D3F3937A /* ProtocolTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		32C87A949F14CB5787084ED5 /* SquareLightMobile */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 18F1DDA5D4946868AA50B2A8 /* Build configuration list for PBXNativeTarget "SquareLightMobile" */;
+			buildPhases = (
+				15F17A33644AE6AA6CB8B536 /* Sources */,
+				046BE0DCD7BF421592175F67 /* Resources */,
+				C96B3E2C0E9DB181931EF504 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				80E3AF4179D54BE21DA7DB3F /* PBXTargetDependency */,
+			);
+			name = SquareLightMobile;
+			packageProductDependencies = (
+			);
+			productName = SquareLightMobile;
+			productReference = 9AB9F34266325C03FC051B77 /* SquareLightMobile.app */;
+			productType = "com.apple.product-type.application";
+		};
+		62A1B5BFA237FD1765B6EA4A /* WristTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7961528BA4E89E2656C86C84 /* Build configuration list for PBXNativeTarget "WristTests" */;
+			buildPhases = (
+				425973293D137C96F42875FB /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6EE9F28DF543DCCDD90F86EF /* PBXTargetDependency */,
+			);
+			name = WristTests;
+			packageProductDependencies = (
+			);
+			productName = WristTests;
+			productReference = 7616DAFA5D3CB629A7111446 /* WristTests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		92F710E689AEAFC1D6E3EA2D /* SquareLightWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DABDD4A1607F01A2C509D75C /* Build configuration list for PBXNativeTarget "SquareLightWatch" */;
+			buildPhases = (
+				4928FC92316A63442A10F8AC /* Sources */,
+				182BAAEAD36CEBEFE6100187 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SquareLightWatch;
+			packageProductDependencies = (
+			);
+			productName = SquareLightWatch;
+			productReference = 43455B8B8DB59321E5038301 /* SquareLightWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E4CB189AC5FBA3194612FC56 /* ProtocolTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 68EBFF68808BC91F2301088C /* Build configuration list for PBXNativeTarget "ProtocolTests" */;
+			buildPhases = (
+				23091F3DDA752519D862195C /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				87FA1421333653ECCBC48245 /* PBXTargetDependency */,
+			);
+			name = ProtocolTests;
+			packageProductDependencies = (
+			);
+			productName = ProtocolTests;
+			productReference = 0AD84B37477B61A9477646A1 /* ProtocolTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		EE2902BFE84DE80E3C951D9C /* PhoneTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D0995251C9AF352D6F095685 /* Build configuration list for PBXNativeTarget "PhoneTests" */;
+			buildPhases = (
+				81C13864BB3DC7F387C325B0 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AC9F1E33B2C86C26CE7F99D4 /* PBXTargetDependency */,
+			);
+			name = PhoneTests;
+			packageProductDependencies = (
+			);
+			productName = PhoneTests;
+			productReference = 2EDD6BE048B8AF4B2EC79FEB /* PhoneTests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		27A988B21FAD1F52C5382351 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					32C87A949F14CB5787084ED5 = {
+						ProvisioningStyle = Automatic;
+					};
+					62A1B5BFA237FD1765B6EA4A = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 92F710E689AEAFC1D6E3EA2D;
+					};
+					92F710E689AEAFC1D6E3EA2D = {
+						ProvisioningStyle = Automatic;
+					};
+					E4CB189AC5FBA3194612FC56 = {
+						ProvisioningStyle = Automatic;
+					};
+					EE2902BFE84DE80E3C951D9C = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 32C87A949F14CB5787084ED5;
+					};
+				};
+			};
+			buildConfigurationList = 6F6E8D95C4BECD1754BF1172 /* Build configuration list for PBXProject "SquareLightMobile" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 8A1A85FE288307428E84BCBB;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D8F81E8AF2F449E883E70D50 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				32C87A949F14CB5787084ED5 /* SquareLightMobile */,
+				92F710E689AEAFC1D6E3EA2D /* SquareLightWatch */,
+				62A1B5BFA237FD1765B6EA4A /* WristTests */,
+				EE2902BFE84DE80E3C951D9C /* PhoneTests */,
+				E4CB189AC5FBA3194612FC56 /* ProtocolTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		046BE0DCD7BF421592175F67 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2E092662F63C744B57DA4056 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		182BAAEAD36CEBEFE6100187 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				213029731B63CC29E6901ADC /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		15F17A33644AE6AA6CB8B536 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0AC0AA171B0BD396962314E7 /* ControlPage.swift in Sources */,
+				7C517423FE441CD70AADB48D /* PairStore.swift in Sources */,
+				4CA46AB8EB44CDEA96F1D8B0 /* PowerAndPresets.swift in Sources */,
+				6F66E81DC8933D31D8B78D53 /* PowerGesture.swift in Sources */,
+				CD30372DD84A2C6BFBC347BF /* PowerTrack.swift in Sources */,
+				D35D3069FA54B4097F3A57A0 /* SettingsPage.swift in Sources */,
+				80C4BC1F287828A27251147A /* SquareCentral.swift in Sources */,
+				46854ED24E44C7208A0E6C89 /* SquareLightMobile.swift in Sources */,
+				7DE7ED8B69A49B9EC950BC68 /* SquareWire.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		23091F3DDA752519D862195C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5BDF2EC7CC0796B2CC216B5A /* ProtocolTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		425973293D137C96F42875FB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8E0E486F2FFF55D1A247F259 /* Pages.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4928FC92316A63442A10F8AC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2150AED431D2896A4280D5CB /* PairStore.swift in Sources */,
+				0AB53C69D75D0B981EA62720 /* PowerGesture.swift in Sources */,
+				1C3CD6B476E79C83941F9193 /* PowerTrack.swift in Sources */,
+				E52AAE4346A0A0641A7FC36C /* SquareCentral.swift in Sources */,
+				030947A213B1BF10B5D85970 /* SquareLightWatch.swift in Sources */,
+				CCA69C3CAC4852193EEC247E /* SquareWire.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		81C13864BB3DC7F387C325B0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DE6440AC5CC754E709DBE6CC /* PanelTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6EE9F28DF543DCCDD90F86EF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 92F710E689AEAFC1D6E3EA2D /* SquareLightWatch */;
+			targetProxy = 19FBFB2A263F5BFF45C8BC89 /* PBXContainerItemProxy */;
+		};
+		80E3AF4179D54BE21DA7DB3F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 92F710E689AEAFC1D6E3EA2D /* SquareLightWatch */;
+			targetProxy = 30487225EB19D603F70FCA6F /* PBXContainerItemProxy */;
+		};
+		87FA1421333653ECCBC48245 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 32C87A949F14CB5787084ED5 /* SquareLightMobile */;
+			targetProxy = C861D396A02EBB79D3E40FAD /* PBXContainerItemProxy */;
+		};
+		AC9F1E33B2C86C26CE7F99D4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 32C87A949F14CB5787084ED5 /* SquareLightMobile */;
+			targetProxy = 8B40FA98B7F9B597ACFDAF19 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		06A8C58742A0B5BF0ECDFBB0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SQUARE_APP_ID).wristtests";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = SquareLightWatch;
+			};
+			name = Debug;
+		};
+		2B700896D438E1ECCA5CD1B0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 6;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.4;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SQUARE_APP_ID = org.squareremote.squarelightmobile;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		2F2A226A2D99BF8C11C253C7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = iOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SQUARE_APP_ID)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		5481150C6D83E7C8ED20D59D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 6;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.4;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SQUARE_APP_ID = org.squareremote.squarelightmobile;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		AA02BA0CC249E19DE2282DB1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = Watch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SQUARE_APP_ID).watchkitapp";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		C96D29B9C0622D800F0D5D0E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SQUARE_APP_ID).tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SquareLightMobile.app/SquareLightMobile";
+			};
+			name = Debug;
+		};
+		CAFA7F6D8068344BD409FE90 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SQUARE_APP_ID).phonetests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SquareLightMobile;
+			};
+			name = Release;
+		};
+		D76DFA3300EB6D05312C8242 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SQUARE_APP_ID).phonetests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SquareLightMobile;
+			};
+			name = Debug;
+		};
+		DCE85D0A878208CC072E26CE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = iOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SQUARE_APP_ID)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E4D1F0368DA51A1984700367 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SQUARE_APP_ID).tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SquareLightMobile.app/SquareLightMobile";
+			};
+			name = Release;
+		};
+		F583F768B16A5981754F8351 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = Watch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SQUARE_APP_ID).watchkitapp";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		F93A65BBA4328FF2F8E36EA9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SQUARE_APP_ID).wristtests";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = SquareLightWatch;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		18F1DDA5D4946868AA50B2A8 /* Build configuration list for PBXNativeTarget "SquareLightMobile" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DCE85D0A878208CC072E26CE /* Debug */,
+				2F2A226A2D99BF8C11C253C7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		68EBFF68808BC91F2301088C /* Build configuration list for PBXNativeTarget "ProtocolTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C96D29B9C0622D800F0D5D0E /* Debug */,
+				E4D1F0368DA51A1984700367 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6F6E8D95C4BECD1754BF1172 /* Build configuration list for PBXProject "SquareLightMobile" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5481150C6D83E7C8ED20D59D /* Debug */,
+				2B700896D438E1ECCA5CD1B0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7961528BA4E89E2656C86C84 /* Build configuration list for PBXNativeTarget "WristTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				06A8C58742A0B5BF0ECDFBB0 /* Debug */,
+				F93A65BBA4328FF2F8E36EA9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D0995251C9AF352D6F095685 /* Build configuration list for PBXNativeTarget "PhoneTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D76DFA3300EB6D05312C8242 /* Debug */,
+				CAFA7F6D8068344BD409FE90 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DABDD4A1607F01A2C509D75C /* Build configuration list for PBXNativeTarget "SquareLightWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA02BA0CC249E19DE2282DB1 /* Debug */,
+				F583F768B16A5981754F8351 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 27A988B21FAD1F52C5382351 /* Project object */;
+}
