@@ -1,103 +1,54 @@
 # Godox Square Remote
 
-用一块 **ESP32-S3** 调整神牛离机闪光灯的 M 档功率，板子直接发射 2.4 GHz 信号，无需外接射频模块。拍摄时仍由机顶引闪器同步快门。
+用一块十几块钱的 **ESP32-S3 SuperMini**，就能无线调神牛离机闪光灯的 M 档功率。板子直接发射 2.4 GHz 信号，无需外接发射模块。
 
-## 先选一条路线
+它只管调参数和试闪。按快门时，仍由相机热靴上的引闪器（比如 X5C）同步引闪。灯不会回传数据，实际功率以灯屏为准。
 
-| 路线 | 手头的硬件 | 固件与控制端 | 第一步 |
-| --- | --- | --- | --- |
-| **1 · iPhone + Apple Watch** · V25 Beta | ESP32-S3 SuperMini N4R2 | [BLE 1.1 实验固件](firmware/supermini-ble-v1/) + [移动端](mobile/) | [用 Xcode 自签](docs/AGENT_INSTALL.md#ble)，手机配对后，手机或手表可单独直连 |
-| **2 · Mac 桌面棚拍** · 免自签 | ESP32-S3 SuperMini N4R2 | [USB 正式固件](headless/) + [Square Light](macOS/source/) | [用 USB 数据线接 Mac](docs/AGENT_INSTALL.md#usb)，从悬浮窗调光 |
-| **3 · 方屏脱机外拍** · 免自签 | 微雪 ESP32-S3-Touch-AMOLED-2.16 | [方屏正式固件](source/) | [用触屏和实体键操作](docs/AGENT_INSTALL.md#screen)，也可接 Mac |
+## 三种玩法，按手头的设备选
 
-同一块 SuperMini 有两种固件。选路线 1 时 USB 只供电，选路线 2 时 USB 传数据。已经能用的设备先核对当前固件，切换路线前先备份。**路线 1 的烧录说明限已有兼容分区的板子，空白板首次全量烧录尚未单独验证。**
+| 玩法 | 买什么硬件 | 刷哪套固件 | 怎么控制 | 使用门槛 |
+| --- | --- | --- | --- | --- |
+| **1. 手机 + 手表蓝牙控**（V25 Beta） | ESP32-S3 SuperMini N4R2 | [蓝牙实验固件](firmware/supermini-ble-v1/) | [iPhone 配对和配置，Apple Watch 切预设、微调功率](mobile/) | **需 Mac + Xcode 自签**。免费个人团队的[描述文件有效期为 7 天](https://developer.apple.com/help/account/basics/about-your-developer-account)，到期后需重新构建并安装 |
+| **2. Mac 桌面棚拍**（稳定版） | ESP32-S3 SuperMini N4R2 | [USB 正式固件](headless/) | [Square Light 悬浮窗](docs/macos.md) 或 [命令行](docs/cli.md) | **免自签**。刷好固件、装好面板后，用 USB 数据线接 Mac |
+| **3. 独立方屏外拍**（稳定版） | 微雪 2.16 英寸 AMOLED 触屏一体板 | [方屏正式固件](source/) | [触屏 + 3 颗实体键](docs/touch.md)，也能接 Mac | **免自签**。同款一体板刷好后可脱机使用 |
 
-[用户与 AI Agent 安装指南](docs/AGENT_INSTALL.md) · [选板与复刻](#想复刻需要买什么) · [上手步骤](#怎么用) · [方屏说明](docs/touch.md) · [Mac 面板](docs/macos.md) · [USB 命令行](docs/cli.md) · [版本下载](https://github.com/Jie-gongyuanqian/Godox-Square-Remote/releases)
+> **动手前看这 4 条**
+>
+> - 玩法 2、3 用稳定版 **[V24.1](https://github.com/Jie-gongyuanqian/Godox-Square-Remote/releases/tag/v24.1)**。该发布页只附带微雪方屏固件，USB 版和 Mac 面板需[从源码构建](docs/AGENT_INSTALL.md#usb)。**[V25 Beta](https://github.com/Jie-gongyuanqian/Godox-Square-Remote/releases/tag/v25-beta)** 只放源码，没有现成安装包和 3D 打印件。
+> - 同一块 SuperMini，玩法 1 的 USB 只供电，玩法 2 的 USB 传数据。两套固件不同，切换前先备份。
+> - 蓝牙固件目前只验证过已有兼容引导程序和分区的板子升级。**全新空白板全量首刷还没单独验证。**
+> - 仅支持 M 手动档，不支持 TTL 自动测光，不控制相机快门。
 
-## V25 Beta · 抬腕切场景
+## 给 AI Agent 的快速入口
 
-在 iPhone 上配置灯组、频道、ID 和 HSS，给 P1–P4 起名并保存场景。点「释放给手表」后，Apple Watch 直接连接板子。表冠只翻页，第一页切预设，第二页滑动微调，第三页提供 SOLO、试闪、SYNC 和断开连接。
+让 Codex、Claude Code 等 Agent 帮你部署时，先让它读 [`docs/AGENT_INSTALL.md`](docs/AGENT_INSTALL.md)，告诉它板子型号和玩法编号。
 
-<p>
-  <img src="mobile/screenshots/06-presets-46.png" width="155" alt="手表首页的四套预设">
-  <img src="mobile/screenshots/07-slider-46.png" width="155" alt="手表选组和功率滑槽">
-  <img src="mobile/screenshots/08-tools-46.png" width="155" alt="手表工具页">
-</p>
+- [`source/`](source/) · 微雪 2.16 英寸方屏正式固件（玩法 3）
+- [`headless/`](headless/) · SuperMini USB 正式固件（玩法 2）
+- [`macOS/`](macOS/) · Apple Silicon Mac 桌面悬浮窗，需 macOS 14+（玩法 2、3）
+- [`firmware/supermini-ble-v1/`](firmware/supermini-ble-v1/) · SuperMini 蓝牙实验固件，见 [SquareV1 协议](docs/ble-protocol.md)（玩法 1）
+- [`mobile/`](mobile/) · 原生 iOS 17+ / watchOS 10+ 工程，无第三方依赖（玩法 1）
 
-[手机和手表操作说明](mobile/README.md) · [双灯实测记录](mobile/Verification.md) · [SquareV1 蓝牙协议](docs/ble-protocol.md)
+## 买板避坑
 
-本次提供手动安装步骤。跨账号自动选择 Team、派生 Bundle ID 和一键装机脚本计划在 V25.1 验证。路线 2、3 沿用 V24.1，无需安装移动端。
+- **SuperMini 认准 ESP32-S3 N4R2（4 MB Flash），别买 C3。** 两款外观相似，购买前核对芯片型号。
+- **方屏认准微雪 ESP32-S3-Touch-AMOLED-2.16**（16 MB Flash / 8 MB PSRAM）。普通裸板外接其他屏幕时，驱动和引脚可能不同，无法直接套用本项目的方屏固件。详见[选板与接线](docs/hardware.md)。
 
-## 方屏和桌面版
-
-最早拍模型用的是一台佳能 550D 和两盏神牛灯（iT32 + TT685 II）。为了少在电脑和灯架之间来回跑，做了外拍用的独立方屏和棚拍用的 Mac 悬浮窗。Mac 面板和命令行工具共用控制接口，也可以让 AI Agent 查询状态或运行布光脚本。
-
-![方屏、USB 发射棒、Mac 与两盏离机闪光灯的概念效果图](preview/hero.png)
-
-*封面为概念图，下面放的是实机界面。*
-
----
-
-## 想复刻需要买什么？
-
-两款硬件都不需要焊接。SuperMini N4R2 可选路线 1 或 2，微雪一体板对应路线 3。
-
-| 方案 | 推荐购买的硬件 | 怎么玩 | 复刻难度 |
-|---|---|---|---|
-| **桌面 USB 版** | **ESP32-S3 SuperMini N4R2**（4MB Flash） | USB 插 Mac，用 `Square Light` 悬浮窗或 Python / AI 控灯 | 极低（十几块钱，最推荐先试这个） |
-| **独立方屏版** | **微雪 ESP32-S3-Touch-AMOLED-2.16**（16MB Flash / 8MB PSRAM） | 自带 480×480 触屏、三颗实体键和电池，可脱机外拍，也能插 Mac 当发射棒 | 低（买同款一体板直接刷） |
-
-> **买板避坑**：如果你想直接刷本仓库的触屏固件，请认准同款微雪 2.16 寸一体板。自己拿普通 ESP32 裸板接其他型号的外接屏，因为屏幕驱动 IC 和引脚不同，没法直接刷，需要自己移植显示和触摸驱动。
-
-路线 2、3 的接线、串口和编译步骤见 [选板与安装](docs/hardware.md) 和 [构建与验证指南](docs/build.md)。路线 1 请看 [BLE 固件说明](firmware/supermini-ble-v1/README.md)。
-
----
-
-## 界面与核心功能
-
-![方屏主屏、四格预设及 Mac 控光窗口](preview/interfaces.png)
-
-*左、中为方屏主屏与预设界面，右为 Mac 悬浮窗 [Square Light](preview/SquareLight.png)（支持 Apple Silicon，macOS 14+）。方屏图文长图可在 [这里](docs/guide.md) 查看。*
-
-方屏与 USB 桌面版支持 **A / B / C / D 四组** 控制、**M 手动功率调节**、单组试闪、四套预设（短按调用、长按保存）、**ALL** 全组联调、**SOLO** 单组独亮、**SYNC** 一键重发，以及 **HSS** 高速同步状态保护和 JSON 配置备份。
-
-### 支持的功率档位模板
+## 功率模板表
 
 | 模板 | 功率范围 | 最细步进 | 说明 |
-|---|---|---|---|
-| **标准 L** | 1/1 – 1/128 | 0.1 EV | 适配常规神牛老款/入门灯 |
+| --- | --- | --- | --- |
+| **标准 L** | 1/1 – 1/128 | 0.1 EV | 适合常规老款或入门灯 |
 | **主流 S** | 1/1 – 1/256 | 0.1 EV | 已在 TT685 II 上逐档核对 |
-| **超低 X** | 1/1 – 1/1024 | 1/3 EV | 需灯具自身支持（已在改版固件 iT32 上核对。HSS 下最低 1/16，退出自动恢复原功率） |
+| **超低 X** | 1/1 – 1/1024 | 1/3 EV | 需灯具支持，已在改版固件 iT32 上核对。HSS 下最低 1/16，退出后恢复原功率 |
 
----
+## 实测设备与限制
 
-## 怎么用
+- **方屏与桌面版**已用 Canon EOS 550D、神牛 X5C、改版 iT32（A 组）和 TT685 II（B 组）实拍。
+- **蓝牙版**已验证中文预设名同步、手表直连和滑槽调功。松手后立即垂腕测过一次，A 组功率改变，B 组保持不变。手表伴侣自动安装尚未验证，可用 Xcode 单独安装。详见[真机验收记录](mobile/Verification.md)。
+- **四组联调**中，C、D 组已用单灯换组验证，尚未同时接入四盏实灯。Windows 目前只提供命令行工具，COM 口识别仅做过模拟验证。
 
-![方屏和桌面模式下调功与同步的分工示意](preview/modes.png)
-
-**核心逻辑：ESP32 只管无线调参数和试闪，按下快门时的同步引闪依然交给相机机顶的引闪器（比如神牛 X5C）。**
-
-1. 把闪光灯切到无线电 **RX**、**M 手动档**，将灯、机顶引闪器和 ESP32 设成相同的频道（CH）和 ID。
-2. 先看设备当前地址。无已存配置时，蓝牙版默认 CH11 / ID07，USB 版默认 CH10 / ID07，方屏默认 CH01 / ID 关闭。核对功率模板并确认同地址只有目标灯，再点 **SYNC** 重发设置。
-3. 蓝牙版由手机或手表轮流直连。用 Mac 棚拍时，相机和 ESP32 各用一根 USB 线接 Mac（比如我用 550D + RapidRAW 看图，旁边浮着 Square Light 滚轮调灯）。只调灯时不接相机也能用。
-4. 路线 2、3 接入 USB 后，想用脚本或 AI Agent 控制时，直接走 [命令行工具](docs/cli.md) 或连接 Square Light 的本地接口，支持状态查询、调功、独亮和试闪。
-
----
-
-## 实测设备与目前限制
-
-方屏与桌面版的实拍组合为 **Canon EOS 550D + 神牛 X5C（机顶同步）+ 改版 iT32（A 组轮廓光）+ TT685 II（B 组主光）**，完整源码分别在 [source/](source/)（方屏）和 [headless/](headless/)（SuperMini）。
-
-几个客观限制提前说明，省得踩坑：
-
-* **仅支持 M 手动档**：不支持 TTL 自动测光，也不负责相机快门控制。
-* **单向广播、无状态回传**：神牛 2.4G 协议下接收灯不会回传数据，屏幕和 App 显示的是发出去的设定值，实际以灯屏为准。换电池或灯休眠唤醒后点一下 **SYNC** 即可。
-* **系统与实测范围**：桌面端 `Square Light` 适用于 Apple Silicon Mac，移动端要求 iOS 17+、watchOS 10+，Windows 暂只有命令行工具（且 COM 口为模拟验证）。四盏实灯同时联调尚未凑齐验证，C/D 组是通过单灯换组测通的。
-* **发布包说明**：[v24.1 Release](https://github.com/Jie-gongyuanqian/Godox-Square-Remote/releases/tag/v24.1) 目前直接附带了微雪方屏固件，SuperMini 与 Square Light 可按 [构建指南](docs/build.md) 从主分支编译。
-
----
-
-## 致谢与协议
+## 致谢与 GPLv3 协议
 
 * 底层 2.4G 射频实现基于 [Ran-ying/esp32-godox-flash](https://github.com/Ran-ying/esp32-godox-flash/tree/c05b3a99139216fc5a53d371445a7ecc348fe88a)，感谢原作者开源。
 * 本项目为非官方 DIY 工具，包含控制器固件、桌面和移动应用，不提供任何相机或闪光灯的改版固件。
