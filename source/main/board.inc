@@ -1,3 +1,6 @@
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+
 static i2c_master_dev_handle_t pmu;
 static bool pmu_read(uint8_t reg,uint8_t *value){
  return pmu&&i2c_master_transmit_receive(pmu,&reg,1,value,1,20)==ESP_OK;
@@ -81,7 +84,12 @@ void panel_start(void){
  cfg.lv_adapter_cfg.task_priority=7;
  if(!bsp_display_start_with_config(&cfg)||!bsp_display_lock(-1)){printf("@PANEL init-failed\n");return;}
  v24_get(&view);
- const int b[]={24,56,90};bsp_display_brightness_set(b[view.cfg.brightness]);build_ui();init_keys();last_activity=now();wake_until=now()+1300000;
+ build_ui();
+ // 首帧通过 SPI 传输后再恢复用户亮度
+ lv_refr_now(lv_display_get_default());
+ vTaskDelay(pdMS_TO_TICKS(50));
+ const int b[]={24,56,90};bsp_display_brightness_set(b[view.cfg.brightness]);
+ init_keys();last_activity=now();wake_until=now()+1300000;
  lv_timer_set_period(lv_display_get_refr_timer(lv_display_get_default()),6);
  for(lv_indev_t *i=lv_indev_get_next(NULL);i;i=lv_indev_get_next(i)){
     lv_indev_set_long_press_time(i,950);
