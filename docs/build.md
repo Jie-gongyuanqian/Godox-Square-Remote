@@ -12,7 +12,7 @@ idf.py build
 idf.py size
 ```
 
-使用提交的 sdkconfig 和 dependencies.lock。首次配置需取得依赖。脚本核对微雪 BSP 文件摘要后再调整显示缓冲和锁返回值。遇到未识别版本先核对依赖，不要跳过摘要检查。应用输出为 `source/build/sr_txinit_probe.bin`。
+使用提交的 sdkconfig 和 dependencies.lock。首次配置需取得依赖。脚本核对微雪 BSP 文件摘要后再调整显示缓冲、锁返回值与初始息屏设置（延后至首帧刷新后再亮屏）。遇到未识别版本先核对依赖，不要跳过摘要检查。应用输出为 `source/build/sr_txinit_probe.bin`。
 
 ## SuperMini
 

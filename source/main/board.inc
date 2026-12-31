@@ -85,7 +85,7 @@ void panel_start(void){
  if(!bsp_display_start_with_config(&cfg)||!bsp_display_lock(-1)){printf("@PANEL init-failed\n");return;}
  v24_get(&view);
  build_ui();
- // 首帧通过 SPI 传输后再恢复用户亮度
+ // 首帧通过 SPI 传输后再恢复用户亮度；50 ms 为启动显示余量
  lv_refr_now(lv_display_get_default());
  vTaskDelay(pdMS_TO_TICKS(50));
  const int b[]={24,56,90};bsp_display_brightness_set(b[view.cfg.brightness]);
