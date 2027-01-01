@@ -4,7 +4,7 @@
 
 ## 安装和找回窗口
 
-1. 在对应 Release 下载 `Square-Light.zip` 和 `SHA256SUMS`，用 `shasum -a 256 Square-Light.zip` 核对该文件的摘要。解压后把 `Square Light.app` 放到个人的「应用程序」。访达按 **⌘⇧G**，输入 `~/Applications` 即可定位。
+1. 下载 [Square-Light-Mac-arm64.dmg](https://github.com/Jie-gongyuanqian/Godox-Square-Remote/releases/download/v24.1-easy.1/Square-Light-Mac-arm64.dmg)，核对 [SHA256SUMS.txt](https://github.com/Jie-gongyuanqian/Godox-Square-Remote/releases/download/v24.1-easy.1/SHA256SUMS.txt)。双击打开，将 Square Light 拖到 Applications，推出磁盘映像，再从「应用程序」打开。[首次打开说明](easy.md)
 2. 本应用使用 ad hoc 临时签名，未经 Apple 开发者签名与公证。只在确认来源并核对摘要后打开。若 macOS 阻止打开，按 [Apple 官方说明](https://support.apple.com/zh-cn/102445) 在「系统设置 → 隐私与安全性」中处理单个应用。不要对下载目录执行 `xattr -cr`，它会递归清除扩展属性。系统提示损坏或有恶意软件时请停止，重新核对安装包，或[自行构建](build.md)。
 3. 点击窗口右上角 × 只隐藏面板。点击菜单栏闪电图标，选择「显示或隐藏控光面板」即可找回。也可在访达中再次打开应用。要烧录固件，请选「退出并释放 USB」。
 

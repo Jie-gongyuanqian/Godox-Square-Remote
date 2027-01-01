@@ -1,0 +1,12 @@
+Square Light  ·  USB 控光
+Apple 芯片 Mac，macOS 14 或更新版本
+
+1. 把 Square Light 拖到 Applications（应用程序）。推出磁盘映像，从「应用程序」打开它。
+2. 若提示无法验证开发者，请先核对下载来源和 SHA256SUMS.txt。确认可信后，在「系统设置 → 隐私与安全性」向下找到 Square Light，点「仍要打开」，再确认「打开」。
+
+本应用使用本地临时签名，未经 Apple 公证。无需开发者账号。若系统提示损坏、包含恶意软件或摘要不符，请停止打开。
+
+只接一块刷好 USB 版的控制器。菜单栏闪电图标可找回面板。看到绿点后核对频道和 ID。网页首刷 SuperMini 预设 CH01、ID 关闭，灯设为无线电 RX 并对齐频道、ID 和组别。无需蓝牙配对。试闪会实际出光。
+
+需要重新刷机时，先从菜单栏选「退出并释放 USB」。
+帮助和源码  https://github.com/Jie-gongyuanqian/Godox-Square-Remote

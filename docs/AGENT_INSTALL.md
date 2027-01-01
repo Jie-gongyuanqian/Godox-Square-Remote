@@ -40,7 +40,9 @@
 V25 Beta 采用手动签名。跨账号动态选择 Team、派生 Bundle ID 与 Agent 一键装机脚本留到 V25.1。
 
 <a id="usb"></a>
-## 路线 2 · SuperMini + Mac
+## 路线 2 · SuperMini + 电脑
+
+新手入口为[新板网页刷机](https://jie-gongyuanqian.github.io/Godox-Square-Remote/)和[Mac / Windows 安装包](easy.md)。网页只用 V24.1 USB 固件，预置 CH01、ID 关闭。整片校验为空后，由用户本人再次勾选并点「确认刷入」。带出厂程序的新板需用户本人勾选确认并点「清空并刷入」，这会清空整片 Flash。已有板先只读核对，不替用户确认清空或刷写。下文为 Mac 源码路线。
 
 1. 用支持数据的 USB 线连接。已有 USB 正式固件时直接启动面板。需要装固件先读 [无屏版说明](../headless/README.md)、[构建指南](build.md) 和 [备份与刷写](hardware.md)，只用 `headless/` 目标。
 2. 在 Apple Silicon Mac（macOS 14+）上打开已有的 Square Light。若从源码构建，需本机有 Clang、Swift 和 macOS SDK。在仓库根目录执行下列命令。脚本自行完成本地临时签名，无需 Apple 账号、Team、移动工程或设备签名。

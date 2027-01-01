@@ -1,0 +1,16 @@
+{
+  "name": "Square Light USB · SuperMini",
+  "version": "24.1",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "flash/firmware/SuperMini-S3-USB-v24.1-CH01-OFF.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Square Light · USB 控光</title><link rel="stylesheet" href="/panel.css"><script src="/panel.js" defer></script></head>
+<body><main>
+<header><strong><i>ϟ</i>Square Light</strong><button id="exit">退出面板</button></header>
+<h1>USB 控光</h1><p>Windows 便携预览版　·　V24.1</p>
+<section>
+<div class="bar"><b id="address">等待连接</b><div><button id="release" hidden>释放 USB</button> <button id="read" class="primary">连接并读取</button></div></div>
+<p role="status" id="status">先关闭网页刷机页，只接一块 USB 控光板。读取状态不会向灯发送设置。</p>
+</section>
+<div id="groups"></div>
+<label id="guard" hidden><input type="checkbox" id="allow">我已核对灯屏、组别和频道，允许点击按钮时向该地址发射设置。</label>
+<footer>显示的是控光板状态，灯的实际功率请看灯屏。面板不提供试闪。<br>用完请点「退出面板」。关闭网页后也可在黑色启动窗口按 Ctrl+C。</footer>
+</main></body></html>

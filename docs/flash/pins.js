@@ -1,0 +1,10 @@
+export const pins = Object.freeze({
+  "image": "e96f5425b0335d8a5a8ad1078259d9b1c031caf242729b408416b3680904586a",
+  "size": 798288,
+  "app": "54c395127d9e819d187fc45b201bf22ea20db590278b0021290895e766039436",
+  "table": "c9a826e85500d14d1854ce78e47452d4614a1be371bbd056278d2cb3398fbbfd",
+  "seed": "7583224c88eb641b3ca304219ef880cca06b61c4faf3f67c340bd49404f94462",
+  "blankMD5": "2b7a70fa59f8173635bcbe956bad56c6",
+  "imageMD5": "8bed77fd4a710acf0c4daac1693d9eee",
+  "appMD5": "4e369adb3ca4e8474a1a75de467caf41"
+});

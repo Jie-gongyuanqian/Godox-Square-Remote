@@ -17,7 +17,7 @@
 - 烧录前核对用户授权、板型、实际 Flash、MAC 和目标端口。再次确认无串口占用。备份原 Flash 至仓库及同步目录之外，避免覆盖历史备份。只刷新用户指定的 ESP32，不更新相机、灯或引闪器。
 - SuperMini 从源码构建后可用 `python headless/flash.py --port "$PORT" --mac "$MAC" --backup "$BACKUP"`。脚本先备份再写入并回读校验。方屏从 `source` 构建后，兼容分区可用 `idf.py -p "$PORT" app-flash`。空白板用 `idf.py -p "$PORT" flash`。使用 Release 单文件时严格按[偏移和备份说明](docs/hardware.md)。factory 文件从 0 写入，覆盖 NVS。app 文件从 0x10000 写入。
 - 连接失败时停止重复复位。按实物标注让用户按住 BOOT，点按 RESET 再松开 BOOT，或按住 BOOT 接入 USB。等对方确认后重新枚举和核对身份。若写入验证已成功，只处理重启，不重复写入。
-- 复位后运行 `python tools/remote.py state`，确认 `ok=1`、`cfg.v=24`、`frames=0` 和预期地址。新方屏默认 CH01 / ID OFF，新发射棒默认 CH10 / ID07。历史配置优先，不自动换台、重发或试闪。
+- 复位后运行 `python tools/remote.py state`，确认 `ok=1`、`cfg.v=24`、`frames=0` 和预期地址。方屏和网页首刷空板的发射棒预设 CH01 / ID OFF。未写入初始配置的发射棒源码构建回退为 CH10 / ID07。历史配置优先，不自动换台、重发或试闪。
 
 ## 调灯和交付
 

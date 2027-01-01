@@ -4,6 +4,10 @@
 
 `tools/remote.py` 通过板载 USB 串口操作 V24 控制器。命令行只接一块控制器。macOS 上运行 Square Light 时自动走本机 HTTP，避免两个程序争用串口。Windows 走 COM 口，**不需要 macOS 应用**。COM 识别已做离线测试，实际 Windows 硬件尚待验证。
 
+## Windows 不装开发环境
+
+只需要读状态和基本控光时，下载 [Windows x64 便携预览版](https://github.com/Jie-gongyuanqian/Godox-Square-Remote/releases/download/v24.1-easy.1/Square-Light-Windows-x64.zip)。全部解压后双击 `Start.cmd`。它在本机浏览器显示面板，复用下面的串口核心。[使用和退出](easy.md)
+
 ## Windows 上从源码开始
 
 把 ZIP 完整下载后，解压到较短的本地目录，例如 `C:\src\Godox-Square-Remote`。打开含 README.md、tools 的那一层目录，在 PowerShell 执行以下命令。使用 Python 3.10 或更新版本。无需激活虚拟环境。

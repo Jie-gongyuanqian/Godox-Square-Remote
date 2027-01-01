@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Square Light · SuperMini 网页刷机</title>
+<link rel="icon" type="image/svg+xml" href="./flash/mark.svg">
+<link rel="stylesheet" href="./flash/page.css">
+<script type="module" src="./flash/vendor/install-button.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="./"><img src="./flash/mark.svg" width="34" height="34" alt="">Square Light</a>
+  <nav><a href="#help">常见问题</a><a href="https://github.com/Jie-gongyuanqian/Godox-Square-Remote">GitHub ↗</a></nav>
+</div></header>
+<main class="wrap">
+<div class="heading">
+ <div><span class="eyebrow">桌面控光　/　USB 稳定版 V24.1</span>
+ <h1>给 SuperMini 刷入控光固件</h1>
+ <p>在 Windows 或 Mac 上用 Chrome、Edge 打开。无需安装开发工具。</p></div>
+</div>
+<section class="hero" aria-label="刷机步骤">
+ <div class="instructions">
+  <ol>
+   <li><div><h2>插上 USB 数据线</h2><p>只接一块无屏 <strong>ESP32-S3 SuperMini</strong>。4 MB Flash，固件不启用 PSRAM。先退出控光软件。</p></div></li>
+   <li><div><h2>选择串口</h2><p>勾选板型，点「选择串口」。在弹窗里选刚插入的 USB 串口，再点「连接」。板子会复位。</p></div></li>
+   <li><div><h2>确认后刷入</h2><p>空板需再次勾选并点「确认刷入」。非空板会提示清空风险，已有 Square Light 的板子需分两项确认。校验通过前不要拔线。</p></div></li>
+  </ol>
+  <aside><b>别刷错板</b>　ESP32-C3、方屏勿刷。网页不自动备份，需保留数据请取消。<a href="#hardware">如何选板？</a></aside>
+ </div>
+ <div class="device" id="device">
+  <div class="device-head"><span>SUPERMINI</span><span>ESP32-S3　/　4 MB</span></div>
+  <img class="board" src="./flash/board.svg" alt="SuperMini 无屏板连接 USB 数据线的示意图" width="390" height="158">
+  <label id="checkline"><input type="checkbox" id="model" disabled>已核对实物，是 4 MB 的无屏 S3 SuperMini</label>
+  <esp-web-install-button id="installer" manifest="./manifest.json">
+   <button slot="activate" type="button" id="choose" disabled>选择串口 <span aria-hidden="true">→</span></button>
+   <div slot="unsupported">请换用电脑上的 Chrome 或 Edge</div>
+   <div slot="not-allowed">请通过 HTTPS 打开网页</div>
+  </esp-web-install-button>
+  <div id="blankReview" role="group" aria-labelledby="blankTitle" hidden>
+   <h2 id="blankTitle">已确认整片为空</h2>
+   <p id="blankInfo">已检查全部 4 MB Flash。请确认插着的是你要刷的无屏 ESP32-S3 SuperMini。</p>
+   <p class="profile">V24.1 USB　·　CH01　·　ID 关闭</p>
+   <label><input id="blankCheck" type="checkbox" autocomplete="off" aria-describedby="blankInfo" disabled><span>我确认给这块空板刷入 USB 固件</span></label>
+  </div>
+  <div id="warning" class="danger" role="alert" hidden>
+   <h2>板上已有程序或数据</h2>
+   <p>未发现已知的 Square Light 标识。可能是出厂点灯程序（Blink），网页无法确认来源。</p>
+   <p id="loss" class="loss"><strong>将清空全部 4 MB Flash。</strong>原程序、配置和配对信息都会丢失，无法撤销。用过 Square Light 的板子请取消。</p>
+   <label><input id="overwrite" type="checkbox" autocomplete="off" aria-describedby="loss" disabled><span>我已核对板子，确认清空并覆盖</span></label>
+  </div>
+  <div id="squareReview" class="danger" role="alert" hidden>
+   <h2>板上已有 Square Light 固件或配置</h2>
+   <p id="squareKind"></p>
+   <p id="squareLoss" class="loss"><strong>将清空整片 4 MB Flash，无法撤销。</strong>现有固件、CH、ID、预设和蓝牙配对信息都会丢失。网页不自动备份，刷入后仅支持 USB。</p>
+   <label><input id="squareBoard" type="checkbox" autocomplete="off" aria-describedby="squareKind" disabled><span>我已核对实物，确认是 4 MB ESP32-S3 SuperMini 无屏板，已排除 16 MB 方屏。</span></label>
+   <label><input id="squareErase" type="checkbox" autocomplete="off" aria-describedby="squareLoss" disabled><span>我已备份或无需保留原 Square Light 固件与配置，同意整片清空并刷入 V24.1 USB（CH01 / ID 关闭）。</span></label>
+  </div>
+  <div id="confirm" hidden><button type="button" id="cancel">取消</button><button type="button" id="write" disabled>确认刷入</button></div>
+  <progress id="progress" value="0" max="100" hidden aria-label="写入进度"></progress>
+  <div id="status" role="status" aria-live="polite">正在加载刷机组件。若一直未就绪，请从 HTTPS 站点打开，勿双击本地 HTML。</div>
+  <noscript>请允许本站运行 JavaScript。</noscript>
+ </div>
+</section>
+<section class="next" aria-labelledby="after">
+ <div class="next-copy">
+  <h2 id="after">刷好后，打开控光面板</h2>
+  <p>重新插线，把灯设为无线电 RX，组别选 A 或 B。核对面板和灯屏的频道与 ID。USB 版无需按 BOOT 配对。</p>
+ </div>
+ <div class="address"><div><small>首刷频道</small><b>CH01</b></div><div><small>无线 ID</small><b>关闭</b></div></div>
+ <div class="downloads">
+  <a href="https://github.com/Jie-gongyuanqian/Godox-Square-Remote/releases/download/v24.1-easy.1/Square-Light-Mac-arm64.dmg"><span>Mac 安装包 <small>Apple 芯片 · macOS 14+</small></span><b>DMG ↓</b></a>
+  <a href="https://github.com/Jie-gongyuanqian/Godox-Square-Remote/releases/download/v24.1-easy.1/Square-Light-Windows-x64.zip"><span>Windows 便携版 <small>x64 · 中文面板预览版</small></span><b>ZIP ↓</b></a>
+ </div>
+</section>
+<section id="help">
+<h2>常见问题</h2>
+<details id="hardware"><summary>买哪块板？无 PSRAM 可以用吗？</summary>
+<p>认准 ESP32-S3 SuperMini、4 MB Flash、原生 USB 数据口。推荐 N4R2，它板载 2 MB PSRAM，固件不启用。无 PSRAM 的同规格板未做实物验证，其他容量、C3、方屏都不适用。网页能核对芯片和容量，不能替你核对实物。</p></details>
+<details><summary>没看到串口，或提示连接失败</summary>
+<p>先退出 Square Light，换支持数据的线。双头 USB-C 不通电时可试 USB-A 转 USB-C。仍不行，按住 BOOT，点一下 RST 再松开 BOOT，重新选串口。不要在写入中断电。若已校验通过但未重启，拔插即可，无需重刷。</p></details>
+<details><summary>新买的板子提示已有数据，怎么办？</summary>
+<p>有些新板带出厂点灯程序（Blink）。仅当你确认这块板上的程序和数据可以全部清空时，才勾选确认并点「清空并刷入」。识别有局限。如果用过 Square Light 却没识别出来，或来源不明，请点「取消」，先按<a href="https://github.com/Jie-gongyuanqian/Godox-Square-Remote/blob/main/headless/README.md">维护说明</a>核实型号、备份原始数据。</p></details>
+<details><summary>如何把 V25 BLE 或旧版 USB 改刷为 V24.1 USB？</summary>
+<p>只接目标无屏 SuperMini。网页会列出识别到的固件或配置类型，包括相同版本的 USB 应用。需要保留原数据或继续使用蓝牙时请取消。确定要重刷时，分别勾选实物和清空确认，再点「清空并刷入」。清空整片 4 MB Flash 后会先复核空板，再刷入 V24.1 USB，频道重置为 CH01，ID 关闭。</p></details>
+<details><summary>Mac 或 Windows 下载后怎么打开？</summary>
+<p>Mac 打开 DMG，把 Square Light 拖到 Applications。首次打开若提示无法验证开发者，请核对来源和摘要，再到「系统设置 → 隐私与安全性 → 仍要打开」。Windows 先全部解压，双击 Start.cmd。遇到损坏或恶意软件警告请停止。</p></details>
+<details><summary>为什么不需要长按 BOOT 进行蓝牙配对？</summary>
+<p>本页只刷 USB 稳定版。长按 BOOT 约 2 秒、快闪松手是 V25 蓝牙版的配对方式。要继续使用手机和手表 App，请保留蓝牙固件。</p></details>
+<details><summary>外壳和校验文件在哪里？</summary><p><a href="https://github.com/Jie-gongyuanqian/Godox-Square-Remote/releases/download/v24.1-easy.1/Square-Light-SuperMini-R11-STL.zip">下载 R11 外壳和键帽</a>　<a href="https://github.com/Jie-gongyuanqian/Godox-Square-Remote/releases/download/v24.1-easy.1/SHA256SUMS.txt">下载 SHA-256 校验清单</a></p></details>
+</section>
+</main>
+<footer class="wrap"><span>Square Light · 非官方 DIY 项目</span><span><a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a> · <a href="./flash/vendor/LICENSES.txt">第三方许可</a> · <a href="https://github.com/Jie-gongyuanqian/Godox-Square-Remote/tree/v24.1-easy.1">源码</a></span></footer>
+</body></html>
